@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm Direct - Farmer to Customer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f8f1;
+    color: #26352a;
+}
+
+header {
+    background: #176b37;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 6px 10px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.nav-auth-btn {
+    background: #ffffff;
+    color: #176b37 !important;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none !important;
+}
+
+.nav-auth-btn:hover {
+    background: #e4f5e6;
+}
+
+.nav-user-pill {
+    background: rgba(255, 255, 255, 0.16);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-logout-btn {
+    background: rgba(255, 255, 255, 0.22);
+    color: white;
+    padding: 6px 11px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.nav-logout-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+button {
+    background: #208c45;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px 0;
+}
+
+button:hover {
+    background: #125b2d;
+}
+
+.hero {
+    padding: 65px 8%;
+    text-align: center;
+    background: linear-gradient(120deg, #d9f5d5, #f5f8e7);
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #176b37;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+section {
+    padding: 45px 7%;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #176b37;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.card h3 {
+    margin: 12px 0;
+}
+
+.price {
+    color: #176b37;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    max-width: 800px;
+    margin: 20px auto;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.status {
+    padding: 12px;
+    margin: 12px 0;
+    background: #e8f5e9;
+    border-left: 5px solid #208c45;
+    border-radius: 5px;
+}
+
+.auth-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #e8f5e9;
+    border: 1px solid #bfe0c4;
+    border-radius: 10px;
+    padding: 14px 18px;
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+}
+
+.order {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    background: white;
+}
+
+footer {
+    background: #154e2b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.thankyou {
+    text-align: center;
+    background: #e1f5e4;
+    color: #176b37;
+    padding: 25px;
+    border-radius: 10px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.small {
+    color: #666;
+    font-size: 13px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    background: #e4f5e6;
+    color: #176b37;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.danger-btn {
+    background: #c9302c;
+}
+
+.danger-btn:hover {
+    background: #9e211e;
+}
+
+.admin-product-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border: 1px solid #e0e6e1;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+}
+
+.admin-product-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-product-info img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+    header {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌱 FARM DIRECT</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+        <a href="#customer">My Orders</a>
+        <a href="#admin">Admin</a>
+        <a id="navSignInLink" class="nav-auth-btn" href="signin.html">Sign In</a>
+        <span id="navUserBox" class="nav-user-pill hidden">
+            <span id="navUserName"></span>
+            <button type="button" class="nav-logout-btn" onclick="signOutCustomer()">Sign Out</button>
+        </span>
+        <span id="navAdminBox" class="nav-user-pill hidden">
+            <span id="navAdminName"></span>
+            <button type="button" class="nav-logout-btn" onclick="adminLogout()">Admin Out</button>
+        </span>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <h1>Fresh From Farmers to Your Home</h1>
+
+    <p>
+        Buy fresh and natural farm products directly
+        from farmers without middlemen.
+    </p>
+
+    <a href="#products">
+        <button type="button">Explore Products</button>
+    </a>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <h2>About Our Website</h2>
+
+    <div class="panel">
+        <p>
+            Farm Direct is an online marketplace that
+            connects farmers directly with customers.
+            Our platform helps farmers sell their
+            products at fair prices and allows customers
+            to purchase fresh agricultural products.
+        </p>
+        <br>
+        <p>
+            Our mission is to support farmers, reduce
+            unnecessary middlemen and deliver fresh
+            products directly to customers' homes.
+        </p>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+    <h2>Available Farm Products</h2>
+
+    <div id="productsSessionBanner" class="auth-banner hidden"></div>
+
+    <div class="products" id="productList"></div>
+</section>
+
+<!-- CUSTOMER ORDER -->
+
+<section id="customer">
+    <h2>Customer Dashboard</h2>
+
+    <div id="customerAuthBanner" class="auth-banner">
+        <span>Sign in to save your details and automatically view your orders.</span>
+        <div>
+            <a href="signin.html"><button type="button">Sign In</button></a>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <h3>Place Your Order</h3>
+
+        <input id="customerName"
+               placeholder="Enter your name">
+
+        <input id="customerPhone"
+               placeholder="Enter mobile number"
+               maxlength="10"
+               type="tel">
+
+        <textarea id="customerAddress"
+                  placeholder="Enter home delivery address"></textarea>
+
+        <label>Select Product</label>
+        <select id="selectedProduct"
+                onchange="updatePrice()">
+        </select>
+
+        <label>Select Quantity</label>
+        <select id="quantity"
+                onchange="updatePrice()">
+            <option value="1">1 kg / liter</option>
+            <option value="2">2 kg / liters</option>
+            <option value="3">3 kg / liters</option>
+            <option value="5">5 kg / liters</option>
+        </select>
+
+        <p class="price" id="totalPrice">
+            Total Price: ₹0
+        </p>
+
+        <button type="button" onclick="placeOrder()">
+            Buy Product
+        </button>
+
+        <p class="small">
+            Delivery date and time will be assigned
+            by the administrator after ordering.
+        </p>
+
+    </div>
+
+    <h2>My Order Tracking</h2>
+
+    <div class="panel">
+        <label>Enter Your Registered Mobile Number</label>
+
+        <input
+            type="tel"
+            id="trackingPhone"
+            maxlength="10"
+            placeholder="Enter mobile number"
+        >
+
+        <button type="button" id="loadMyOrders" onclick="loadCustomerOrders()">
+            View My Orders
+        </button>
+
+        <div id="customerOrders"></div>
+    </div>
+
+</section>
+
+<!-- ADMIN SECTION -->
+
+<section id="admin">
+    <h2>Admin Portal</h2>
+
+    <div id="adminLoginPanel" class="panel">
+        <h3>Administrator Sign In</h3>
+        <p class="small" style="margin-bottom: 10px;">
+            Sign in here or use the dedicated <a href="signin.html?tab=admin">Sign-In page</a>.
+        </p>
+        <input id="adminUsername" type="text" placeholder="Admin username">
+        <input id="adminPassword" type="password" placeholder="Admin password">
+        <button type="button" onclick="adminLogin()">Admin Sign In</button>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+        <div id="adminProductPanel" class="panel">
+            <div class="admin-header">
+                <h3>Manage Products (Admin Only)</h3>
+                <button type="button" onclick="adminLogout()">Admin Sign Out</button>
+            </div>
+
+            <h4 style="margin-bottom: 8px; color: #176b37;">Add New Product</h4>
+            <div class="grid-2">
+                <input id="newProductName" type="text" placeholder="Product name (e.g. Fresh Spinach)">
+                <input id="newProductPrice" type="number" min="1" step="0.01" placeholder="Price (₹)">
+                <select id="newProductUnit">
+                    <option value="kg">kg</option>
+                    <option value="liter">liter</option>
+                    <option value="dozen">dozen</option>
+                    <option value="pack">pack</option>
+                    <option value="piece">piece</option>
+                </select>
+                <input id="newProductExpiry" type="text" placeholder="Expiry duration (e.g. 5 days)">
+            </div>
+            <input id="newProductImage" type="url" placeholder="Image URL (https://...)">
+            <button type="button" onclick="addProduct()">Add Product</button>
+
+            <h4 style="margin: 20px 0 8px; color: #176b37;">Current Products</h4>
+            <div id="adminProductsList"></div>
+        </div>
+
+        <div id="adminOrdersPanel" class="panel">
+            <div class="admin-header">
+                <h3>Manage Orders</h3>
+            </div>
+
+            <div id="adminOrders"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <div class="panel">
+        <p><b>Website:</b> Farm Direct</p>
+        <p><b>Email:</b> support@farmdirect.example</p>
+        <p><b>Phone:</b> +91 XXXXX XXXXX</p>
+        <p><b>Address:</b> Andhra Pradesh, India</p>
+    </div>
+</section>
+
+<footer>
+    <h3>🌱 FARM DIRECT</h3>
+    <p>Connecting Farmers and Customers Directly.</p>
+    <p>© 2026 Farm Direct. All Rights Reserved.</p>
+</footer>
+
+<script>
+const API_BASE = "backend/api.php";
+
+let products = [];
+let currentUser = null;
+let currentAdmin = null;
+let customerOrders = [];
+let adminOrders = [];
+
+function escapeHtml(value) {
+    const div = document.createElement("div");
+    div.textContent = value ?? "";
+    return div.innerHTML;
+}
+
+async function apiRequest(action, payload) {
+    const options = payload !== undefined
+        ? {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        }
+        : { method: "GET" };
+
+    const res = await fetch(`${API_BASE}?action=${encodeURIComponent(action)}`, options);
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+        throw new Error(data.message || "Request failed");
+    }
+
+    return data;
+}
+
+// LOAD PRODUCTS FROM DATABASE
+
+function renderProducts() {
+    const container = document.getElementById("productList");
+    const selector = document.getElementById("selectedProduct");
+
+    container.innerHTML = "";
+    selector.innerHTML = "";
+
+    if (products.length === 0) {
+        container.innerHTML = "<p>No products available right now.</p>";
+        document.getElementById("totalPrice").innerText = "Total Price: ₹0";
+        return;
+    }
+
+    products.forEach(product => {
+        const price = Number(product.price);
+        const deleteBtn = currentAdmin
+            ? `<button type="button" class="danger-btn" onclick="deleteProduct(${Number(product.id)})">Delete Product</button>`
+            : "";
+
+        container.innerHTML += `
+            <div class="card">
+                <img src="${escapeHtml(product.image)}"
+                     alt="${escapeHtml(product.name)}">
+
+                <h3>${escapeHtml(product.name)}</h3>
+
+                <p>Price: ₹${price} / ${escapeHtml(product.unit)}</p>
+
+                <p>Expiry Duration: ${escapeHtml(product.expiry)}</p>
+
+                <span class="badge">Fresh Farm Product</span>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                    <button type="button" onclick="selectProduct(${Number(product.id)})">
+                        Order Now
+                    </button>
+                    ${deleteBtn}
+                </div>
+            </div>
+        `;
+
+        selector.innerHTML += `
+            <option value="${Number(product.id)}">
+                ${escapeHtml(product.name)}
+            </option>
+        `;
+    });
+
+    updatePrice();
+}
+
+function renderAdminProducts() {
+    const container = document.getElementById("adminProductsList");
+    if (!container) return;
+
+    if (!currentAdmin) {
+        container.innerHTML = "";
+        return;
+    }
+
+    if (products.length === 0) {
+        container.innerHTML = "<p class='small'>No active products in the database.</p>";
+        return;
+    }
+
+    container.innerHTML = "";
+    products.forEach(product => {
+        container.innerHTML += `
+            <div class="admin-product-row">
+                <div class="admin-product-info">
+                    <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">
+                    <div>
+                        <b>${escapeHtml(product.name)}</b>
+                        <div class="small">₹${Number(product.price)} / ${escapeHtml(product.unit)} • Expiry: ${escapeHtml(product.expiry)}</div>
+                    </div>
+                </div>
+                <button type="button" class="danger-btn" onclick="deleteProduct(${Number(product.id)})">
+                    Delete
+                </button>
+            </div>
+        `;
+    });
+}
+
+async function loadProducts() {
+    const container = document.getElementById("productList");
+
+    try {
+        const data = await apiRequest("products");
+        products = data.products || [];
+        renderProducts();
+        renderAdminProducts();
+    } catch (err) {
+        const hint = window.location.protocol === "file:"
+            ? " Open this website via http://127.0.0.1:8000/index.html so PHP and MySQL can run."
+            : "";
+        container.innerHTML = `<div class="status">Could not load products: ${escapeHtml(err.message)}.${hint}</div>`;
+    }
+}
+
+async function addProduct() {
+    if (!currentAdmin) {
+        alert("Admin login required.");
+        return;
+    }
+
+    const name = document.getElementById("newProductName").value.trim();
+    const price = Number(document.getElementById("newProductPrice").value);
+    const unit = document.getElementById("newProductUnit").value.trim();
+    const expiry = document.getElementById("newProductExpiry").value.trim();
+    const image = document.getElementById("newProductImage").value.trim();
+
+    if (!name || !price || price <= 0 || !unit || !expiry || !image) {
+        alert("Please fill in all product details with a valid price and image URL.");
+        return;
+    }
+
+    try {
+        const res = await apiRequest("add-product", {
+            name,
+            price,
+            unit,
+            expiry,
+            image
+        });
+
+        document.getElementById("newProductName").value = "";
+        document.getElementById("newProductPrice").value = "";
+        document.getElementById("newProductExpiry").value = "";
+        document.getElementById("newProductImage").value = "";
+
+        alert(res.message);
+        await loadProducts();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function deleteProduct(productId) {
+    if (!currentAdmin) {
+        alert("Admin login required.");
+        return;
+    }
+
+    const product = products.find(p => Number(p.id) === Number(productId));
+    const productName = product ? product.name : "this product";
+
+    if (!confirm(`Delete "${productName}" from the store?`)) {
+        return;
+    }
+
+    try {
+        const res = await apiRequest("delete-product", { product_id: productId });
+        alert(res.message);
+        await loadProducts();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// LOAD AUTH SESSION
+
+async function loadSession() {
+    try {
+        const data = await apiRequest("session");
+        currentUser = data.user || null;
+        currentAdmin = data.admin || null;
+
+        const signInLink = document.getElementById("navSignInLink");
+        const navUserBox = document.getElementById("navUserBox");
+        const navUserName = document.getElementById("navUserName");
+        const navAdminBox = document.getElementById("navAdminBox");
+        const navAdminName = document.getElementById("navAdminName");
+        const banner = document.getElementById("customerAuthBanner");
+        const productsBanner = document.getElementById("productsSessionBanner");
+
+        if (currentUser || currentAdmin) {
+            signInLink.classList.add("hidden");
+        } else {
+            signInLink.classList.remove("hidden");
+        }
+
+        if (currentUser) {
+            navUserBox.classList.remove("hidden");
+            navUserName.textContent = "Hi, " + currentUser.name;
+
+            if (!document.getElementById("customerName").value) {
+                document.getElementById("customerName").value = currentUser.name || "";
+            }
+            if (!document.getElementById("customerPhone").value) {
+                document.getElementById("customerPhone").value = currentUser.phone || "";
+            }
+            if (!document.getElementById("customerAddress").value && currentUser.address) {
+                document.getElementById("customerAddress").value = currentUser.address;
+            }
+            if (!document.getElementById("trackingPhone").value) {
+                document.getElementById("trackingPhone").value = currentUser.phone || "";
+            }
+
+            banner.innerHTML = `
+                <span>Signed in as <b>${escapeHtml(currentUser.name)}</b> (${escapeHtml(currentUser.phone)})</span>
+                <div>
+                    <button type="button" onclick="signOutCustomer()">Sign Out</button>
+                </div>
+            `;
+
+            await loadCustomerOrders();
+        } else {
+            navUserBox.classList.add("hidden");
+            banner.innerHTML = `
+                <span>Sign in to save your details and automatically view your orders.</span>
+                <div>
+                    <a href="signin.html"><button type="button">Sign In</button></a>
+                </div>
+            `;
+        }
+
+        if (currentAdmin) {
+            navAdminBox.classList.remove("hidden");
+            navAdminName.textContent = "Admin: " + currentAdmin.username;
+            document.getElementById("adminLoginPanel").classList.add("hidden");
+            document.getElementById("adminDashboard").classList.remove("hidden");
+            renderProducts();
+            renderAdminProducts();
+            await loadAdminOrders();
+        } else {
+            navAdminBox.classList.add("hidden");
+            document.getElementById("adminLoginPanel").classList.remove("hidden");
+            document.getElementById("adminDashboard").classList.add("hidden");
+            renderProducts();
+            renderAdminProducts();
+        }
+
+        if (currentUser && currentAdmin) {
+            productsBanner.innerHTML = `
+                <span>Signed in as <b>${escapeHtml(currentUser.name)}</b> and Admin (<b>${escapeHtml(currentAdmin.username)}</b>).</span>
+                <div>
+                    <a href="#customer"><button type="button">My Orders</button></a>
+                    <a href="#adminProductPanel"><button type="button">Add / Delete Products</button></a>
+                    <a href="#adminOrdersPanel"><button type="button">Manage Orders</button></a>
+                </div>
+            `;
+            productsBanner.classList.remove("hidden");
+        } else if (currentUser) {
+            productsBanner.innerHTML = `
+                <span>Welcome, <b>${escapeHtml(currentUser.name)}</b>! Select any farm product below to order.</span>
+                <div>
+                    <a href="#customer"><button type="button">Place Order / My Orders</button></a>
+                </div>
+            `;
+            productsBanner.classList.remove("hidden");
+        } else if (currentAdmin) {
+            productsBanner.innerHTML = `
+                <span>Signed in as Admin (<b>${escapeHtml(currentAdmin.username)}</b>). You can add or delete products and manage orders.</span>
+                <div>
+                    <a href="#adminProductPanel"><button type="button">+ Add Product</button></a>
+                    <a href="#adminOrdersPanel"><button type="button">Manage Orders</button></a>
+                </div>
+            `;
+            productsBanner.classList.remove("hidden");
+        } else {
+            productsBanner.classList.add("hidden");
+            productsBanner.innerHTML = "";
+        }
+    } catch (err) {
+        // Ignore session errors if server is not available
+    }
+}
+
+async function signOutCustomer() {
+    try {
+        await apiRequest("signout", {});
+        currentUser = null;
+        customerOrders = [];
+        document.getElementById("customerOrders").innerHTML = "";
+        await loadSession();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// SELECT PRODUCT
+
+function selectProduct(id) {
+    document.getElementById("selectedProduct").value = id;
+    updatePrice();
+    document.getElementById("customer").scrollIntoView({ behavior: "smooth" });
+}
+
+// CALCULATE PRICE
+
+function updatePrice() {
+    const id = Number(document.getElementById("selectedProduct").value);
+    const quantity = Number(document.getElementById("quantity").value);
+    const product = products.find(p => Number(p.id) === id);
+
+    if (!product) return;
+
+    const total = Number(product.price) * quantity;
+    document.getElementById("totalPrice").innerText = "Total Price: ₹" + total;
+}
+
+// PLACE ORDER
+
+async function placeOrder() {
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+    const productId = Number(document.getElementById("selectedProduct").value);
+    const quantity = Number(document.getElementById("quantity").value);
+
+    if (!name || !phone || !address) {
+        alert("Please fill in all customer details.");
+        return;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        alert("Enter a valid 10-digit Indian mobile number.");
+        return;
+    }
+
+    try {
+        const res = await apiRequest("create-order", {
+            customer_name: name,
+            customer_phone: phone,
+            address: address,
+            product_id: productId,
+            quantity: quantity
+        });
+
+        document.getElementById("trackingPhone").value = phone;
+
+        alert("ORDER SUCCESSFUL!\nOrder ID: #" + res.order_id);
+
+        await loadCustomerOrders();
+        if (currentAdmin) {
+            await loadAdminOrders();
+        }
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// CUSTOMER ORDER TRACKING
+
+async function loadCustomerOrders() {
+    const container = document.getElementById("customerOrders");
+    const phoneInput = document.getElementById("trackingPhone").value.trim();
+
+    if (!currentUser && !/^[6-9]\d{9}$/.test(phoneInput)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+    }
+
+    try {
+        const payload = phoneInput ? { phone: phoneInput } : {};
+        const data = await apiRequest("my-orders", payload);
+        customerOrders = data.orders || [];
+        renderCustomerOrders();
+    } catch (err) {
+        container.innerHTML = `<div class="status">${escapeHtml(err.message)}</div>`;
+    }
+}
+
+function renderCustomerOrders() {
+    const container = document.getElementById("customerOrders");
+    container.innerHTML = "";
+
+    if (customerOrders.length === 0) {
+        container.innerHTML = "<p class='small' style='margin-top:10px;'>No orders found for this account/mobile number.</p>";
+        return;
+    }
+
+    customerOrders.forEach(order => {
+        const deliveryTimeFormatted = order.delivery_time
+            ? String(order.delivery_time).slice(0, 5)
+            : "";
+
+        container.innerHTML += `
+        <div class="order">
+            <h3>${escapeHtml(order.product_name)}</h3>
+            <p>Order ID: #${Number(order.id)}</p>
+            <p>Customer: ${escapeHtml(order.customer_name)}</p>
+            <p>Quantity: ${Number(order.quantity)} ${escapeHtml(order.unit)}</p>
+            <p>Total: ₹${Number(order.total_price)}</p>
+            <p>Address: ${escapeHtml(order.address)}</p>
+            <p>Ordered On: ${escapeHtml(order.created_at)}</p>
+
+            <div class="status">
+                <b>Status: ${escapeHtml(order.status)}</b>
+            </div>
+
+            ${
+                order.delivery_date
+                ? `<p>Delivery Date: ${escapeHtml(order.delivery_date)}</p>`
+                : `<p>Delivery date is waiting for admin confirmation.</p>`
+            }
+
+            ${
+                deliveryTimeFormatted
+                ? `<p>Delivery Time: ${escapeHtml(deliveryTimeFormatted)}</p>`
+                : ""
+            }
+
+            ${
+                order.status === "Delivery Successful"
+                ? feedbackForm(order)
+                : ""
+            }
+        </div>
+        `;
+    });
+}
+
+// FEEDBACK FORM
+
+function feedbackForm(order) {
+    if (Number(order.feedback_submitted) === 1 || order.feedback) {
+        return `
+            <div class="thankyou">
+                THANK YOU! 🌱
+                <p style="font-size:15px">
+                    Your feedback has been submitted (${Number(order.rating || 5)}/5).
+                </p>
+            </div>
+        `;
+    }
+
+    return `
+        <h3>Share Your Feedback</h3>
+
+        <select id="rating-${Number(order.id)}">
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Needs Improvement</option>
+            <option value="1">⭐ Poor</option>
+        </select>
+
+        <textarea
+            id="feedback-${Number(order.id)}"
+            placeholder="Write your feedback here"></textarea>
+
+        <button type="button" onclick="submitFeedback(${Number(order.id)}, '${escapeHtml(order.customer_phone)}')">
+            Submit Feedback
+        </button>
+    `;
+}
+
+// SUBMIT FEEDBACK
+
+async function submitFeedback(orderId, orderPhone) {
+    const comments = document.getElementById("feedback-" + orderId).value.trim();
+    const rating = Number(document.getElementById("rating-" + orderId).value);
+    const phone = document.getElementById("trackingPhone").value.trim() || orderPhone;
+
+    if (!comments) {
+        alert("Please enter your feedback.");
+        return;
+    }
+
+    try {
+        const res = await apiRequest("feedback", {
+            order_id: orderId,
+            phone: phone,
+            rating: rating,
+            comments: comments
+        });
+
+        alert(res.message);
+        await loadCustomerOrders();
+        if (currentAdmin) {
+            await loadAdminOrders();
+        }
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// ADMIN LOGIN & LOGOUT
+
+async function adminLogin() {
+    const username = document.getElementById("adminUsername").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (!username || !password) {
+        alert("Please enter admin username and password.");
+        return;
+    }
+
+    try {
+        const data = await apiRequest("admin-login", { username, password });
+        currentAdmin = data.admin;
+        alert("Admin Login Successful!");
+        await loadSession();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function adminLogout() {
+    try {
+        await apiRequest("admin-logout", {});
+        currentAdmin = null;
+        adminOrders = [];
+        document.getElementById("adminOrders").innerHTML = "";
+        await loadSession();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// ADMIN ORDER MANAGEMENT
+
+async function loadAdminOrders() {
+    const container = document.getElementById("adminOrders");
+    try {
+        const data = await apiRequest("admin-orders");
+        adminOrders = data.orders || [];
+        renderAdminOrders();
+    } catch (err) {
+        container.innerHTML = `<div class="status">${escapeHtml(err.message)}</div>`;
+    }
+}
+
+function renderAdminOrders() {
+    const container = document.getElementById("adminOrders");
+    container.innerHTML = "";
+
+    if (adminOrders.length === 0) {
+        container.innerHTML = "<p>No orders received yet.</p>";
+        return;
+    }
+
+    const today = new Date().toISOString().split("T")[0];
+
+    adminOrders.forEach(order => {
+        const timeVal = order.delivery_time ? String(order.delivery_time).slice(0, 5) : "";
+
+        container.innerHTML += `
+        <div class="order">
+            <h3>${escapeHtml(order.product_name)}</h3>
+            <p>Order ID: #${Number(order.id)}</p>
+            <p>Customer: ${escapeHtml(order.customer_name)}</p>
+            <p>Phone: ${escapeHtml(order.customer_phone)}</p>
+            <p>Address: ${escapeHtml(order.address)}</p>
+            <p>Quantity: ${Number(order.quantity)} ${escapeHtml(order.unit)}</p>
+            <p>Total: ₹${Number(order.total_price)}</p>
+            <p>Current Status: <b>${escapeHtml(order.status)}</b></p>
+
+            <label>Set Delivery Date</label>
+            <input type="date"
+                   id="date-${Number(order.id)}"
+                   value="${escapeHtml(order.delivery_date || "")}"
+                   min="${today}">
+
+            <label>Set Delivery Time</label>
+            <input type="time"
+                   id="time-${Number(order.id)}"
+                   value="${escapeHtml(timeVal)}">
+
+            <button type="button" onclick="scheduleDelivery(${Number(order.id)})">
+                Save Delivery Schedule
+            </button>
+
+            <button type="button" onclick="markDelivered(${Number(order.id)})">
+                Mark Delivery Successful
+            </button>
+
+            ${
+                order.feedback
+                ? `<div class="status">
+                    Customer Rating: ${Number(order.rating)}/5
+                    <p>Feedback: ${escapeHtml(order.feedback)}</p>
+                   </div>`
+                : ""
+            }
+        </div>
+        `;
+    });
+}
+
+// ADMIN SETS DELIVERY DATE AND TIME
+
+async function scheduleDelivery(id) {
+    const date = document.getElementById("date-" + id).value;
+    const time = document.getElementById("time-" + id).value;
+
+    if (!date || !time) {
+        alert("Please select delivery date and time.");
+        return;
+    }
+
+    try {
+        const res = await apiRequest("schedule", {
+            order_id: id,
+            delivery_date: date,
+            delivery_time: time
+        });
+        alert(res.message);
+        await loadAdminOrders();
+        if (currentUser || document.getElementById("trackingPhone").value.trim()) {
+            await loadCustomerOrders();
+        }
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// ADMIN MARKS DELIVERY SUCCESSFUL
+
+async function markDelivered(id) {
+    try {
+        const res = await apiRequest("deliver", { order_id: id });
+        alert(res.message);
+        await loadAdminOrders();
+        if (currentUser || document.getElementById("trackingPhone").value.trim()) {
+            await loadCustomerOrders();
+        }
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// INITIALIZE WEBSITE
+
+(async function init() {
+    await loadProducts();
+    await loadSession();
+})();
+</script>
+
+</body>
+</html>

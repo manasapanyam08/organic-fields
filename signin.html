@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In - Farm Direct</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e7f6e3 0%, #f5f8f1 60%, #eef4e2 100%);
+    color: #26352a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #176b37;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 8px 28px rgba(23, 107, 55, 0.12);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.auth-header h1 {
+    color: #176b37;
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.auth-header p {
+    color: #5b6d5f;
+    font-size: 14px;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: #eef5ec;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+}
+
+.tab-btn {
+    background: transparent;
+    color: #2e4a36;
+    border: none;
+    padding: 10px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s, color 0.2s;
+}
+
+.tab-btn.active {
+    background: #176b37;
+    color: white;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #344a39;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd6cc;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: #208c45;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #208c45;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.submit-btn:hover {
+    background: #125b2d;
+}
+
+.submit-btn:disabled {
+    background: #87b896;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    background: #eef5ec;
+    color: #176b37;
+    border: 1px solid #b8d8be;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.secondary-btn:hover {
+    background: #dff0db;
+}
+
+.message {
+    padding: 11px 13px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+.message.error {
+    display: block;
+    background: #fdecea;
+    color: #9e2622;
+    border-left: 4px solid #d93025;
+}
+
+.message.success {
+    display: block;
+    background: #e8f5e9;
+    color: #176b37;
+    border-left: 4px solid #208c45;
+}
+
+.session-banner {
+    background: #e8f5e9;
+    border: 1px solid #b8dfc0;
+    border-radius: 9px;
+    padding: 14px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.session-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    background: #154e2b;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 14px;
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 22px 18px;
+    }
+    header {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a class="logo" href="index.html">🌱 FARM DIRECT</a>
+    <nav>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#customer">My Orders</a>
+    </nav>
+</header>
+
+<main>
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Sign In to Farm Direct</h1>
+            <p>Sign in to view your orders or manage the store.</p>
+        </div>
+
+        <div id="sessionBanner" class="session-banner hidden"></div>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="signin" onclick="switchTab('signin')">Customer Sign In</button>
+            <button type="button" class="tab-btn" data-tab="admin" onclick="switchTab('admin')">Admin Sign In</button>
+        </div>
+
+        <div id="statusMessage" class="message"></div>
+
+        <!-- CUSTOMER SIGN IN -->
+        <form id="signinForm" onsubmit="handleSignIn(event)">
+            <div class="form-group">
+                <label for="signinIdentifier">Mobile Number or Email</label>
+                <input id="signinIdentifier" type="text" placeholder="10-digit mobile number or email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signinPassword">Password</label>
+                <input id="signinPassword" type="password" placeholder="Enter your password" required>
+            </div>
+
+            <button id="signinBtn" class="submit-btn" type="submit">Sign In</button>
+        </form>
+
+        <!-- ADMIN SIGN IN -->
+        <form id="adminForm" class="hidden" onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+                <label for="adminUsername">Admin Username</label>
+                <input id="adminUsername" type="text" placeholder="Enter admin username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adminPassword">Admin Password</label>
+                <input id="adminPassword" type="password" placeholder="Enter admin password" required>
+            </div>
+
+            <button id="adminBtn" class="submit-btn" type="submit">Sign In as Admin</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    © 2026 Farm Direct. Connecting Farmers and Customers Directly.
+</footer>
+
+<script>
+const API_BASE = "backend/api.php";
+
+function showMessage(text, type) {
+    const el = document.getElementById("statusMessage");
+    el.textContent = text;
+    el.className = "message " + type;
+}
+
+function clearMessage() {
+    const el = document.getElementById("statusMessage");
+    el.textContent = "";
+    el.className = "message";
+}
+
+function switchTab(tab) {
+    clearMessage();
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
+
+    document.getElementById("signinForm").classList.toggle("hidden", tab !== "signin");
+    document.getElementById("adminForm").classList.toggle("hidden", tab !== "admin");
+}
+
+async function apiRequest(action, payload) {
+    const options = payload !== undefined
+        ? {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        }
+        : { method: "GET" };
+
+    const res = await fetch(`${API_BASE}?action=${encodeURIComponent(action)}`, options);
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+        throw new Error(data.message || "Request failed");
+    }
+    return data;
+}
+
+async function handleSignIn(e) {
+    e.preventDefault();
+    clearMessage();
+
+    const identifier = document.getElementById("signinIdentifier").value.trim();
+    const password = document.getElementById("signinPassword").value;
+    const btn = document.getElementById("signinBtn");
+
+    btn.disabled = true;
+    try {
+        await apiRequest("signin", { identifier, password });
+        showMessage("Signed in successfully! Redirecting...", "success");
+        setTimeout(() => {
+            window.location.href = "index.html#products";
+        }, 600);
+    } catch (err) {
+        showMessage(err.message, "error");
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function handleAdminLogin(e) {
+    e.preventDefault();
+    clearMessage();
+
+    const username = document.getElementById("adminUsername").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    const btn = document.getElementById("adminBtn");
+
+    btn.disabled = true;
+    try {
+        await apiRequest("admin-login", { username, password });
+        showMessage("Admin login successful! Redirecting...", "success");
+        setTimeout(() => {
+            window.location.href = "index.html#products";
+        }, 600);
+    } catch (err) {
+        showMessage(err.message, "error");
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function signOutUser() {
+    await apiRequest("signout", {});
+    await loadSession();
+    showMessage("Signed out successfully.", "success");
+}
+
+async function signOutAdmin() {
+    await apiRequest("admin-logout", {});
+    await loadSession();
+    showMessage("Admin signed out successfully.", "success");
+}
+
+async function loadSession() {
+    try {
+        const data = await apiRequest("session");
+        const banner = document.getElementById("sessionBanner");
+
+        if (data.user || data.admin) {
+            let parts = [];
+            let actions = [];
+
+            if (data.user) {
+                parts.push(`Signed in as <b>${escapeHtml(data.user.name)}</b> (${escapeHtml(data.user.phone)})`);
+                actions.push(`<button type="button" class="secondary-btn" onclick="window.location.href='index.html#products'">View Products</button>`);
+                actions.push(`<button type="button" class="secondary-btn" onclick="window.location.href='index.html#customer'">Go to My Orders</button>`);
+                actions.push(`<button type="button" class="secondary-btn" onclick="signOutUser()">Sign Out</button>`);
+            }
+
+            if (data.admin) {
+                parts.push(`Admin session active (<b>${escapeHtml(data.admin.username)}</b>)`);
+                actions.push(`<button type="button" class="secondary-btn" onclick="window.location.href='index.html#products'">View Products</button>`);
+                actions.push(`<button type="button" class="secondary-btn" onclick="window.location.href='index.html#admin'">Open Admin Dashboard</button>`);
+                actions.push(`<button type="button" class="secondary-btn" onclick="signOutAdmin()">Admin Sign Out</button>`);
+            }
+
+            banner.innerHTML = `
+                <div>${parts.join("<br>")}</div>
+                <div class="session-actions">${actions.join("")}</div>
+            `;
+            banner.classList.remove("hidden");
+        } else {
+            banner.classList.add("hidden");
+            banner.innerHTML = "";
+        }
+    } catch (err) {
+        // Ignore session check failure on initial load
+    }
+}
+
+function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str ?? "";
+    return div.innerHTML;
+}
+
+(function init() {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get("tab");
+    if (tab === "admin" || tab === "signin") {
+        switchTab(tab);
+    }
+    loadSession();
+})();
+</script>
+
+</body>
+</html>
